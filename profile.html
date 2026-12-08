@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar (Matches Login & Dashboard) */
+        .navbar {
+            background-color: #333;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .brand {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .navbar .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        .navbar .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* Profile Layout */
+        .profile-container {
+            max-width: 700px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .profile-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: #007bff;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        .profile-header h1 {
+            margin: 0 0 5px 0;
+            font-size: 22px;
+            color: #333;
+        }
+
+        .profile-header p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Profile Details Form */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="dashboard.html" class="brand">MyApp</a>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="#">Settings</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Profile Content -->
+    <div class="profile-container">
+        <div class="profile-card">
+
+            <!-- Avatar & Name Header -->
+            <div class="profile-header">
+                <div class="avatar">U</div>
+                <div>
+                    <h1>User Name</h1>
+                    <p>Web Developer &bull; Member since Dec 2026</p>
+                </div>
+            </div>
+
+            <!-- Editable Profile Form -->
+            <form action="/update-profile" method="POST">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" name="fullname" value="User Name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" value="user@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="role">Role / Title</label>
+                    <input type="text" id="role" name="role" value="Frontend Developer">
+                </div>
+                <div class="form-group">
+                    <label for="bio">Bio</label>
+                    <textarea id="bio" name="bio"
+                        rows="3">Practicing Git workflows and building clean HTML interfaces.</textarea>
+                </div>
+                <button type="submit">Save Changes</button>
+            </form>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
